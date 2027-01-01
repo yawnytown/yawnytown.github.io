@@ -1,5 +1,5 @@
 // node build.mjs: out/site (one file per page, for GitHub Pages) and out/try (the same pages in one file, to look at before they are public)
-import fs from 'node:fs';import {createHash} from 'node:crypto';import path from 'node:path';import {marked} from 'marked';import {W,SITE} from './content/words.mjs';
+import fs from 'node:fs';import {createHash} from 'node:crypto';import path from 'node:path';import {marked} from 'marked';import {W,SITE} from './content/words.mjs';import {PLAY} from './content/play.mjs';
 const H=import.meta.dirname,rd=f=>fs.readFileSync(path.join(H,f),'utf8'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const page=f=>{const m=rd(f).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/),d={};for(const l of m[1].split('\n')){const i=l.indexOf(':');d[l.slice(0,i)]=l.slice(i+1).trim().replace(/^"|"$/g,'')}return{...d,html:marked.parse(m[2]).replace(/<thead>[\s\S]*?<\/thead>/,'')}};
 const NAV=['news','roadmap','play','pictures','making','problems','thanks'];
@@ -17,7 +17,11 @@ function make(L,href,A){ // href(lang,page), A = where static is
  const t=W[L],P={},pic=(n,s='-s')=>`${A}pics/${n}${s}.webp`,img=(n,alt='',s='-s')=>`<img src="${pic(n,s)}" alt="${esc(alt)}" loading="lazy">`;
  const cut=(n,i,body,tag='div',at='')=>`<${tag} class="cut c${i%4}" ${at}>${img(n,t.pics[n]||'')}${body}</${tag}>`;
  const btn=(u,s,c='')=>u?`<a class="btn ${c}" href="${u}"><span>${s}</span></a>`:''; // no address yet, no button
- const col=(c,i,n=99)=>`<section class="col k${i}"><h2>${c[0]}</h2><ul>${c[1].slice(0,n).map(([a,b])=>`<li><b>${esc(a)}</b>${n<99?'':esc(b)}</li>`).join('')}</ul></section>`;
+ const ico=n=>`<img class="ico" src="${A}icons/${n}.webp" alt="" loading="lazy">`;
+ const col=(c,i,n)=>`<section class="col k${i}"><h3 class="colT">${c[0]}</h3><ul>${c[1].slice(0,n).map(([a,,p])=>`<li>${ico(p)}<b>${esc(a)}</b></li>`).join('')}</ul></section>`;
+ const plan=(c,i)=>`<section class="stage k${i}"><h2><span>${c[0]}</span></h2><div class="tiles${c[1].length===6?' six':''}">${c[1].map(([a,d,p])=>`<div class="tile">${ico(p)}<h3>${esc(a)}</h3><p>${esc(d)}</p></div>`).join('')}</div></section>`;
+ const keys=s=>esc(s).replace(/\[(.+?)\]/g,'<kbd>$1</kbd>');
+ const how=h=>`<div class="two how"><p class="lead">${h.goal}</p>${cut('fishing',1,'')}</div><h2>${h.loopT}</h2><div class="tiles three">${h.loop.map(([p,a,d])=>`<div class="tile">${ico(p)}<h3>${a}</h3><p>${d}</p></div>`).join('')}</div><h2>${h.tryT}</h2><div class="tiles five">${h.tries.map(([p,a])=>`<div class="tile">${ico(p)}<p><b>${a}</b></p></div>`).join('')}</div><h2>${h.keysT}</h2><p>${h.keysP}</p><div class="pads">${h.keys.map(([p,a,l],i)=>`<section class="pad"><header>${ico(p)}<h3>${a}</h3></header><dl>${l.map(([x,y])=>`<div><dt>${x}</dt><dd>${keys(y)}</dd></div>`).join('')}</dl></section>`).join('')}</div><p class="small">${h.mac}</p><div class="tiles duo">${h.notes.map(([p,a,d])=>`<div class="tile">${ico(p)}<div><h3>${a}</h3><p>${d}</p></div></div>`).join('')}</div>`;
  const n0=NEWS[0],first=h=>[...h.matchAll(/<h2>(.*?)<\/h2>/g)].slice(0,4).map(m=>m[1]).filter(x=>!/^(Also new|Altre novità|Before you start|Prima di iniziare)$/.test(x)).join(' · ');
  P.home={title:'Yawnytown',body:`<header class="hero" style="background-image:url(${pic('farm','')})"><h1><img src="${A}logo.webp" alt="Yawnytown" width="2568" height="666"></h1><p class="tag">${t.tag}</p><div class="go" id="game">${`<a class="btn red big" href="${SITE.itch}"${SITE.embed&&!href(L,'home').startsWith('#')?` data-embed="${SITE.embed}"`:''}><span>${t.go}</span></a>`}<p><span>${t.free}</span></p></div></header>
 <main id="main"><div class="wrap intro"><h2>${t.introT}</h2>${t.intro.map(p=>`<p class="lead">${p}</p>`).join('')}</div>
@@ -28,8 +32,8 @@ function make(L,href,A){ // href(lang,page), A = where static is
  const inner=(id,body,c='')=>P[id]={title:t[id]||body.t,body:`<main id="main" class="wrap in ${c}"><h1>${t[id]}</h1>${body}</main>`};
  inner('news',`<div class="list">${NEWS.map((n,i)=>`<a class="post" href="${href(L,n.id)}"><div class="cut c${i%4}">${img(n.en.pic)}</div><div><h2>${esc(n[L].title)}</h2><p class="when">${t.date(new Date(n.en.date))}</p><p>${first(n[L].html)}</p></div></a>`).join('')}</div>`);
  for(const n of NEWS)P[n.id]={title:n[L].title,nav:'news',body:`<main id="main" class="wrap in text"><p class="back"><a href="${href(L,'news')}">${t.all}</a></p><h1>${esc(n[L].title)}</h1><p class="when">${t.date(new Date(n.en.date))}</p><div class="cut wide">${img(n.en.pic,'','')}</div>${n[L].html}<p>${btn(n.en.link,t.onItch)}</p></main>`};
- inner('roadmap',`<p class="lead">${t.roadIntro}</p><div class="cols">${t.road.map((c,i)=>col(c,i)).join('')}</div><div class="vote"><h2>${t.voteT}</h2><p>${t.vote}</p></div>`);
- inner('play',page(`content/${L}/play.md`).html,'text');inner('problems',page(`content/${L}/problems.md`).html,'text');
+ inner('roadmap',`<p class="lead">${t.roadIntro}</p>${t.road.map(plan).join('')}<div class="vote"><h2>${t.voteT}</h2><p>${t.vote}</p></div>`);
+ inner('play',how(PLAY[L]));inner('problems',page(`content/${L}/problems.md`).html,'text');
  inner('making',page(`content/${L}/making.md`).html.replaceAll('PICS/',A+'pics/').replace('"THANKS"',`"${href(L,'thanks')}"`).replace(/<p>(<img[^>]*)><\/p>/g,'<div class="cut fig">$1 loading="lazy"></div>'),'text');
  inner('pictures',`<p class="lead">${t.picIntro}</p><div class="gal">${Object.entries(t.pics).map(([n,c],i)=>cut(n,i,`<span>${c}</span>`,'button',`data-big="${pic(n,'')}" data-cap="${esc(c)}"`)).join('')}</div>`);
  inner('thanks',thanks(t));
