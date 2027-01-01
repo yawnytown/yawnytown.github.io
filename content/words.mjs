@@ -1,5 +1,5 @@
 // every short text of the site, English and Italian side by side
-export const SITE={itch:'https://boia-games.itch.io/yawnytown',embed:'https://itch.io/embed-upload/22329531?color=f6ecd2',discussions:'',form:''}; // embed: from itch.io, Distribute, Embed game. The number can change when a new zip goes up: check it every time
+export const SITE={itch:'https://boia-games.itch.io/yawnytown',embed:'https://itch.io/embed-upload/22329531?color=f6ecd2',discussions:'https://github.com/yawnytown/yawnytown.github.io/discussions',form:''}; // embed: from itch.io, Distribute, Embed game. The number can change when a new zip goes up: check it every time
 export const W={
 en:{other:'Italiano',skip:'Skip to the page',home:'Home',news:'News',roadmap:'Roadmap',play:'How to play',pictures:'Pictures',problems:'Known problems',thanks:'With thanks to',making:'How it was made',moreMade:'See how it’s drawn',
  tag:'A cozy, hand-drawn village builder',go:'Play in your browser',free:'Free. Works best on a computer browser.',
