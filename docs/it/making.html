@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come è fatto · Yawnytown</title><meta property="og:image" content="https://yawnytown.com/pics/farm.webp"><link rel="canonical" href="https://yawnytown.com/it/making.html"><link rel="alternate" hreflang="en" href="../making.html"><meta name="description" content="Sei nella tua stanza e hai solo carta, matite e qualche colore. Dipingi erba, acqua e sentieri, metti qualche casa, e la gente arriva e comincia la sua vita."><link rel="stylesheet" href="../site.css"></head><body><a class="skip" href="#main">Vai alla pagina</a><nav class="top" aria-label="Yawnytown"><a class="name" href="../it/index.html"><img src="../logo.webp" alt="Yawnytown, Home" width="2568" height="666"></a><div class="links"><a href="../it/news.html">Novità</a><a href="../it/roadmap.html">Cosa arriva</a><a href="../it/play.html">Come si gioca</a><a href="../it/pictures.html">Foto</a></div><a class="lang" lang="en" href="../making.html">English</a></nav><main id="main" class="wrap in text"><h1>Come è fatto</h1><p>Le idee, la direzione e la musica originale sono mie. Claude (Opus 5.6) ha scritto tutto il codice e fatto la maggior parte dei disegni. Non ho usato generatori di immagini: il villaggio è fatto di modelli 3D, e l’inchiostro e la matita li disegna il codice mentre giochi.</p>
+<h2>La scelta dello stile</h2>
+<p>All’inizio non ho descritto nessuno stile. Ho chiesto lo stesso villaggio in nove stili, poi ne ho confrontati due alla volta fino a metterli tutti in ordine.</p>
+<div class="cut fig"><img src="../pics/looks.webp" alt="Lo stesso villaggio in nove stili: giocattolo lucido, argilla, feltro, giocattolo da libro illustrato, acquerello, inchiostro acquerellato, carta dipinta, pastello e matita colorata" loading="lazy"></div>
+<p>Pensavo di volere l’acquerello ed è arrivato ultimo. Ha vinto l’inchiostro acquerellato, seconda la matita colorata. Ho chiesto un secondo giro con i miei preferiti mescolati, e lì ha vinto l’inchiostro sopra la matita.</p>
+<div class="cut fig"><img src="../pics/made-ink.webp" alt="Lo stesso villaggio a inchiostro sopra la matita" loading="lazy"></div>
+<h2>I modelli</h2>
+<p>La maggior parte dei modelli viene da Blender, ma nessuno li ha modellati a mano. Claude scrive degli script in Python e Blender li esegue senza nemmeno aprire la finestra. Un cervo è uno script breve: qualche tubo e qualche palla, dove si piegano le zampe, di che colore è ogni parte. Per fare una volpe si parte dal cane e si cambiano alcuni numeri.</p>
+<p>Oggi i modelli sono più di 1.800, contando tutte le varianti. Le case da impilare e gli alberi li costruisce il codice direttamente nel browser, perché devono cambiare mentre costruisci.</p>
+<p>I modelli non hanno texture. Ogni parte ha solo un numero che dice di che colore è, preso da un elenco unico per tutto il gioco.</p>
+<h2>Dal modello al disegno</h2>
+<p>Questo è lo stesso angolo di villaggio, uno strato alla volta. Il gioco rifà tutto a ogni fotogramma, con three.js e uno shader (un piccolo programma che gira sulla scheda grafica).</p>
+<p><strong>1. Le forme.</strong> Solo i modelli, la luce e le ombre.</p>
+<div class="cut fig"><img src="../pics/step1.webp" alt="Una casetta, un pozzo, una mucca, un gatto e due abitanti come forme grigie" loading="lazy"></div>
+<p><strong>2. I colori.</strong> Piatti, presi dall’elenco.</p>
+<div class="cut fig"><img src="../pics/step2.webp" alt="La stessa scena a colori piatti, senza ombre" loading="lazy"></div>
+<p><strong>3. L’inchiostro.</strong> Il codice cerca i punti in cui finisce una cosa e ne comincia un’altra, o in cui una superficie piega di netto, e lì mette una linea. Lo fa due volte, con un tremolio, e le due linee non coincidono mai del tutto. Gran parte dell’effetto disegnato a mano viene da qui.</p>
+<div class="cut fig"><img src="../pics/step3.webp" alt="La stessa scena con le sole linee a inchiostro sulla carta" loading="lazy"></div>
+<p><strong>4. La matita.</strong> Tratti del colore di ogni cosa, e dove c’è ombra un secondo strato più scuro in un’altra direzione. Un po’ di carta resta scoperta, e il colore non arriva sempre fino alla linea.</p>
+<div class="cut fig"><img src="../pics/step4.webp" alt="La stessa scena colorata a matita, senza inchiostro" loading="lazy"></div>
+<p><strong>5. Tutto insieme.</strong></p>
+<div class="cut fig"><img src="../pics/step5.webp" alt="La scena finita, inchiostro sopra la matita" loading="lazy"></div>
+<h2>Tratti che stanno fermi</h2>
+<p>Nelle prime versioni i tratti di matita scivolavano ogni volta che giravi la visuale.</p>
+<div class="cut fig"><img src="../pics/made-turn.webp" alt="Una delle prime versioni: i tratti dello stesso tetto cambiano quando la visuale gira" loading="lazy"></div>
+<p>Abbiamo risolto attaccandoli alle cose invece che allo schermo. I tratti di un tetto adesso appartengono a quel tetto, e anche il tremolio della linea. Quando ti avvicini diventano più fini, un po’ alla volta.</p>
+<h2>Uno stile uguale per tutto</h2>
+<p>Il disegno arriva alla fine, quindi un modello nuovo riceve lo stesso inchiostro e la stessa matita di tutto il resto. Deve solo usare i colori dell’elenco.</p>
+<p>Per pulsanti e icone non è automatico. Se non ripeto ogni volta &quot;disegnato a mano&quot;, sembrano grafica vettoriale.</p>
+<h2>Lavorare con Claude</h2>
+<ul>
+<li>Chiedo delle opzioni e scelgo, anche quando penso di sapere già cosa voglio.</li>
+<li>Poi gioco e scrivo tutto quello che mi dà fastidio, con gli screenshot. Non cerco di scrivere prompt perfetti: dico cosa non mi piace e cosa vorrei al suo posto.</li>
+<li>Ogni parte del gioco ha la sua chat (meteo, musica, animali e così via), altrimenti si pestano i piedi.</li>
+<li>Le decisioni e i miei gusti finiscono in una raccolta di note, così non devo ripeterli.</li>
+</ul>
+<h2>Cosa è andato storto</h2>
+<ul>
+<li>I primi abitanti erano tutti stravaganti e i testi si sforzavano troppo. Li ho fatti riscrivere più normali e ora vanno molto meglio.</li>
+<li>Claude ama mettere piccole spiegazioni sotto ogni impostazione. Io continuo a toglierle.</li>
+<li>Per un po’ la cameretta è stata di plastica, come un giocattolo. L’idea era buona ma il risultato no, quindi ora è ad acquerello e pastello e resta sullo sfondo.</li>
+<li>Ridisegnare tutto a ogni fotogramma è pesante. Serve un computer discreto, e sui telefoni è ancora lento.</li>
+</ul>
+<p>E una volta è venuto tutto nero.</p>
+<div class="cut fig"><img src="../pics/made-black.webp" alt="Il villaggio con case e alberi riempiti di nero" loading="lazy"></div>
+<p>Tutto quello che hanno fatto altre persone, dalle registrazioni al carattere delle scritte, è in <a href="../it/thanks.html">Grazie a</a>.</p>
+</main><footer><div class="wrap"><h2>Dimmi cosa ne pensi</h2><p>Leggo tutto, anche le critiche.</p><div class="btns"><a class="btn " href="https://boia-games.itch.io/yawnytown#comments"><span>Commenta su itch.io</span></a></div><p class="small"><a href="../it/news.html">Novità</a><a href="../it/roadmap.html">Cosa arriva</a><a href="../it/play.html">Come si gioca</a><a href="../it/pictures.html">Foto</a><a href="../it/making.html">Come è fatto</a><a href="../it/problems.html">Problemi noti</a><a href="../it/thanks.html">Grazie a</a><a href="https://boia-games.itch.io/yawnytown">itch.io</a></p></div></footer><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><filter id="ink2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg><dialog id="big"><form method="dialog"><button class="btn"><span data-close></span></button></form><img alt=""><p></p></dialog><script src="../site.js"></script></body></html>

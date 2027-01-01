@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How it was made · Yawnytown</title><meta property="og:image" content="https://yawnytown.com/pics/farm.webp"><link rel="canonical" href="https://yawnytown.com/making.html"><link rel="alternate" hreflang="it" href="it/making.html"><meta name="description" content="You’re in your room and all you have is paper, pencils and a few colors. You paint grass, water and paths, put down some houses, and people move in and start their lives."><link rel="stylesheet" href="site.css"></head><body><a class="skip" href="#main">Skip to the page</a><nav class="top" aria-label="Yawnytown"><a class="name" href="index.html"><img src="logo.webp" alt="Yawnytown, Home" width="2568" height="666"></a><div class="links"><a href="news.html">News</a><a href="roadmap.html">Roadmap</a><a href="play.html">How to play</a><a href="pictures.html">Pictures</a></div><a class="lang" lang="it" href="it/making.html">Italiano</a></nav><main id="main" class="wrap in text"><h1>How it was made</h1><p>The ideas, the direction and the original music are mine. Claude (Opus 5.6) wrote all the code and did most of the drawing. There are no image generators anywhere: the village is all 3D models, and the ink and pencil are drawn on top by code while you play.</p>
+<h2>Picking the look</h2>
+<p>I didn’t start by describing a style. I asked for the same village in nine looks, then picked between two at a time until they were all in order.</p>
+<div class="cut fig"><img src="pics/looks.webp" alt="The same village in nine looks: glossy toy, clay, felt, storybook toy, watercolor, ink and wash, painted paper, pastel and colored pencil" loading="lazy"></div>
+<p>I thought I wanted watercolor and it came last. Ink and wash won, with colored pencil second. So I got a second round with mixes of the ones I liked, and ink over pencil won that one.</p>
+<div class="cut fig"><img src="pics/made-ink.webp" alt="The same village in ink over pencil" loading="lazy"></div>
+<h2>The models</h2>
+<p>Most of the models come from Blender, but nobody modelled them by hand. Claude writes Python scripts, and Blender runs them without even opening its window. A deer is a short script: a few tubes and balls, where the legs bend, which part is which color. To get a fox you start from the dog and change some numbers.</p>
+<p>There are more than 1,800 models now, counting all the variants. The houses you stack and the trees are built by code right in the browser, because they have to change while you build.</p>
+<p>The models have no textures. Each part only carries a number that says which color it is, from one list shared by the whole game.</p>
+<h2>From a model to a drawing</h2>
+<p>This is the same corner of a village, one layer at a time. The game does all of this again for every frame, with three.js and a shader (a small program that runs on the graphics card).</p>
+<p><strong>1. The shapes.</strong> Only the models, the light and the shadows.</p>
+<div class="cut fig"><img src="pics/step1.webp" alt="A cottage, a well, a cow, a cat and two villagers as plain grey shapes" loading="lazy"></div>
+<p><strong>2. The colors.</strong> Flat, straight from the list.</p>
+<div class="cut fig"><img src="pics/step2.webp" alt="The same scene in flat colors, without shadows" loading="lazy"></div>
+<p><strong>3. The ink.</strong> The code looks for places where one thing ends and another begins, or where a surface bends sharply, and puts a line there. It does it twice, with a wobble, and the two lines never quite agree. That’s most of what makes it look drawn by a hand.</p>
+<div class="cut fig"><img src="pics/step3.webp" alt="The same scene with only the ink lines on paper" loading="lazy"></div>
+<p><strong>4. The pencil.</strong> Strokes in the color of each thing, and a second darker layer going another way where there’s shadow. Some paper is left showing, and the color doesn’t always reach the line.</p>
+<div class="cut fig"><img src="pics/step4.webp" alt="The same scene colored in with pencil, without ink lines" loading="lazy"></div>
+<p><strong>5. Together.</strong></p>
+<div class="cut fig"><img src="pics/step5.webp" alt="The finished scene, ink over pencil" loading="lazy"></div>
+<h2>Keeping the strokes still</h2>
+<p>In the first versions the pencil strokes slid around every time you turned the camera.</p>
+<div class="cut fig"><img src="pics/made-turn.webp" alt="An early version: the strokes on the same roof change when the camera turns" loading="lazy"></div>
+<p>The fix was to attach them to the things and not to the screen. The strokes on a roof now belong to that roof, and so does the wobble of the line. When you zoom in they get finer, little by little.</p>
+<h2>Keeping it consistent</h2>
+<p>Because the drawing happens at the end, a new model gets the same ink and pencil as everything else without doing anything. It only has to use colors from the list.</p>
+<p>Buttons and icons don’t get this for free. If I don’t repeat &quot;hand drawn&quot; every time, they come out looking like vectors.</p>
+<h2>Working with Claude</h2>
+<ul>
+<li>I ask for options and pick, even when I think I know what I want.</li>
+<li>Then I play and write down everything that bothers me, with screenshots. I don’t try to write perfect prompts, I just say what I don’t like and what I’d want instead.</li>
+<li>Every part of the game has its own chat (weather, music, animals and so on), otherwise they step on each other.</li>
+<li>Decisions and things I like or don’t like go in a set of notes, so I don’t have to say them again.</li>
+</ul>
+<h2>What went wrong</h2>
+<ul>
+<li>The first villagers were all super quirky and the writing tried way too hard. I had it rewritten more normal and it’s much better.</li>
+<li>Claude loves putting little explanations under every setting. I keep taking them out.</li>
+<li>The child’s room was made of toy plastic for a while. It was a good idea that looked bad, so now it’s soft watercolor and pastel and stays in the background.</li>
+<li>Drawing everything again for every frame is heavy. It needs a decent computer, and phones are still slow.</li>
+</ul>
+<p>And one time everything came out black.</p>
+<div class="cut fig"><img src="pics/made-black.webp" alt="The village with every house and tree filled in black" loading="lazy"></div>
+<p>Everything made by other people, from the recordings to the lettering, is in <a href="thanks.html">With thanks to</a>.</p>
+</main><footer><div class="wrap"><h2>Tell me what you think</h2><p>I read everything, also the bad things.</p><div class="btns"><a class="btn " href="https://boia-games.itch.io/yawnytown#comments"><span>Comment on itch.io</span></a></div><p class="small"><a href="news.html">News</a><a href="roadmap.html">Roadmap</a><a href="play.html">How to play</a><a href="pictures.html">Pictures</a><a href="making.html">How it was made</a><a href="problems.html">Known problems</a><a href="thanks.html">With thanks to</a><a href="https://boia-games.itch.io/yawnytown">itch.io</a></p></div></footer><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><filter id="ink2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg><dialog id="big"><form method="dialog"><button class="btn"><span data-close></span></button></form><img alt=""><p></p></dialog><script src="site.js"></script></body></html>
