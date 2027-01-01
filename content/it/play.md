@@ -101,4 +101,4 @@ Gira la ruota nell’angolo per scegliere cosa costruire, poi tocca due volte. C
 
 ## Il tuo villaggio
 
-Si salva da solo, nel browser. Se cancelli i dati del browser sparisce anche il villaggio, quindi ogni tanto salvalo in un file. Con quel file puoi aprirlo anche su un altro computer.
+Si salva da solo, nel browser. Se cancelli i dati del browser sparisce anche il villaggio, quindi ogni tanto salvalo in un file. Con quel file puoi aprirlo anche su un altro computer. Un villaggio fatto qui sul sito non compare su itch.io, e viceversa. Il file serve anche per spostarlo.

@@ -101,4 +101,4 @@ Turn the wheel in the corner to choose what to build, then tap twice to build it
 
 ## Your village
 
-It saves automatically, in your browser. If you clear the browser’s data your village goes too, so save it to a file now and then. With that file you can also open it on another computer.
+It saves automatically, in your browser. If you clear the browser’s data your village goes too, so save it to a file now and then. With that file you can also open it on another computer. A village you make here on the site doesn’t show up on itch.io, and the other way around. The file works for that too.
