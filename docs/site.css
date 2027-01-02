@@ -64,3 +64,4 @@ kbd{display:inline-block;position:relative;isolation:isolate;min-width:30px;marg
 
 .cuts.modes{padding:0 0 54px}.pads+.small{margin-top:26px}
 .wrap.mw{padding-bottom:0}.mw>h2:last-child{margin-bottom:0}
+.btn.lg span{display:flex;align-items:center;gap:11px}.btn.lg svg{width:25px;height:25px;flex:none;fill:currentColor;filter:url(#ink3)}
